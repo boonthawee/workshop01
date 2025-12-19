@@ -1,0 +1,64 @@
+{
+    "$schema": "https://adaptivecards.io/schemas/adaptive-card.json",
+    "type": "AdaptiveCard",
+    "version": "1.5",
+    "body": [
+        {
+            "type": "TextBlock",
+            "text": "📝 แบบฟอร์มขอลาหยุดงาน",
+            "weight": "Bolder",
+            "size": "Medium"
+        },
+        {
+            "type": "Input.ChoiceSet",
+            "id": "leaveType",
+            "label": "ประเภทการลา",
+            "style": "expanded",
+            "choices": [
+                {
+                    "title": "ลาป่วย",
+                    "value": "ลาป่วย"
+                },
+                {
+                    "title": "ลาพักร้อน",
+                    "value": "ลาพักร้อน"
+                },
+                {
+                    "title": "ลากิจ",
+                    "value": "ลากิจ"
+                },
+                {
+                    "title": "อื่น ๆ",
+                    "value": "อื่น ๆ"
+                }
+            ]
+        },
+        {
+            "type": "Input.Date",
+            "id": "startDate",
+            "label": "วันที่เริ่มลา"
+        },
+        {
+            "type": "Input.Date",
+            "id": "endDate",
+            "label": "วันที่สิ้นสุดการลา"
+        },
+        {
+            "type": "Input.Text",
+            "id": "reason",
+            "label": "เหตุผลในการลา (ถ้ามี)",
+            "isMultiline": true,
+            "placeholder": "ระบุเหตุผลเพิ่มเติม เช่น ไปพบแพทย์, ธุระส่วนตัว ฯลฯ"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Action.Submit",
+            "data": {
+                "action": "submitLeaveRequest"
+            },
+            "id": "Submit",
+            "title": "ส่งคำขอ"
+        }
+    ]
+}
